@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thi thử Xử lý song song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<h1>Thi thử · Xử lý song song</h1>
+<span id="clock" class="clock hide">45:00</span>
+<div class="prog hide" id="prog"><i id="bar" style="width:0"></i></div>
+</header>
+<main class="wrap">
+<section id="start" class="card hero">
+<div>
+<h2>Đề thi thử trắc nghiệm, 40 câu trong 45 phút</h2>
+<p>Mỗi lần làm, đề được bốc ngẫu nhiên 40 câu từ ngân hàng câu hỏi và trộn thứ tự đáp án. Hết giờ máy tự nộp bài. Sau khi nộp bạn xem được đáp án đúng, giải thích từng câu và phân tích phần cần ôn.</p>
+<div class="facts">
+<div><strong>40</strong><span>câu hỏi</span></div>
+<div><strong>45'</strong><span>thời gian</span></div>
+<div><strong id="bankN">0</strong><span>câu trong ngân hàng</span></div>
+</div>
+<div class="nav"><button class="pri" id="go">Bắt đầu làm bài</button><button id="resume" class="hide">Làm tiếp bài đang dở</button></div>
+</div>
+<div>
+<h3 style="margin:0 0 10px">Nội dung bao phủ</h3>
+<div class="topics">
+<span>Phân loại Flynn</span><span>Amdahl &amp; Gustafson</span><span>Speedup, hiệu suất, chi phí</span><span>Bộ nhớ chia sẻ / phân tán</span><span>UMA, NUMA, cache coherence</span><span>Mạng liên kết</span><span>PRAM</span><span>Phụ thuộc dữ liệu, Bernstein</span><span>Đồng bộ, race, deadlock</span><span>Thiết kế Foster (PCAM)</span><span>OpenMP</span><span>MPI</span><span>CUDA / GPU</span><span>Pipeline</span><span>Thuật toán song song</span><span>MapReduce</span>
+</div>
+<p class="legend">Câu hỏi soạn theo kiến thức chuẩn của môn, không phải đề thật của trường.</p>
+</div>
+</section>
+<section id="exam" class="grid hide">
+<div class="card">
+<div class="qn"><span id="qpos"></span><span id="qtopic"></span></div>
+<div class="qt" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav">
+<button id="prev">← Câu trước</button>
+<button id="flag">Đánh dấu xem lại</button>
+<span class="sp"></span>
+<button id="next" class="pri">Câu sau →</button>
+</div>
+</div>
+<aside class="card sheet">
+<h3>Phiếu trả lời</h3>
+<div class="cells" id="cells"></div>
+<p class="legend"><span id="answered">0</span>/40 đã trả lời · chấm đỏ = đánh dấu xem lại</p>
+<button class="pri" id="submit" style="width:100%">Nộp bài</button>
+</aside>
+</section>
+<section id="result" class="hide">
+<div class="card hero">
+<div>
+<p class="legend" style="margin:0">Điểm của bạn (thang 10)</p>
+<div class="score" id="score">0</div>
+<p id="summary"></p>
+<div class="nav"><button class="pri" id="again">Làm đề mới</button><button id="toTop">Lên đầu trang</button></div>
+</div>
+<div class="sheet"><h3>Kết quả từng câu</h3><div class="cells" id="rcells"></div></div>
+</div>
+<div class="card" style="margin-top:20px" id="anaBox">
+<h2 style="margin:0 0 6px;font-size:clamp(22px,3vw,30px)" id="anaTitle">Phân tích: phần nào cần ôn</h2>
+<p class="legend" style="margin-top:0">Tỷ lệ đúng theo từng chủ đề, xếp từ yếu nhất. Bấm số câu để xem lại câu đó.</p>
+<div id="topicRows"></div>
+<div id="weakNotes"></div>
+</div>
+<div class="filters" id="filters">
+<button data-f="all" class="on">Tất cả</button><button data-f="bad">Câu sai / bỏ trống</button><button data-f="ok">Câu đúng</button>
+</div>
+<div class="card" id="review"></div>
+</section>
+</main>
+<div class="modal" id="modal"><div class="card">
+<h3 style="margin-top:0">Nộp bài?</h3>
+<p id="mtext"></p>
+<div class="nav"><button id="mno">Làm tiếp</button><span class="sp"></span><button class="pri" id="myes">Nộp bài</button></div>
+</div></div>
+<script src="bank1.js"></script>
+<script src="bank2.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
